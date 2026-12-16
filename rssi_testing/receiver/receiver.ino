@@ -1,10 +1,11 @@
-#include <esp_wifi.h>
 #include <esp_now.h>
+#include <esp_wifi.h>
 
 #define MAC_LEN 6
 
 const uint8_t BROADCAST_ADDR[MAC_LEN] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
-#define IS_BROADCAST_ADDR(addr) (memcmp(addr, BROADCAST_ADDR, ESP_NOW_ETH_ALEN) == 0)
+#define IS_BROADCAST_ADDR(addr)                                                \
+  (memcmp(addr, BROADCAST_ADDR, ESP_NOW_ETH_ALEN) == 0)
 
 const uint8_t CONFIG_ESPNOW_CHANNEL = 6;
 
@@ -26,6 +27,7 @@ void add_peer(const uint8_t *peer_addr) {
 void receive_callback(const esp_now_recv_info_t *rx_info, const uint8_t *data,
                       int data_len) {
   if (rx_info->rx_ctrl) {
+    // Serial.printf("r:%d\n", rx_info->rx_ctrl->rssi);
     rssi_packet_count++;
     // rx_info->rx_ctrl->rssi;
   }
@@ -73,14 +75,10 @@ void connection_init() {
   add_peer(BROADCAST_ADDR);
 
   // set high speed for broadcast only
-  esp_now_rate_config_t tx_rate = {WIFI_PHY_MODE_11G, WIFI_PHY_RATE_6M,
-                                         false, false};
+  // esp_now_rate_config_t tx_rate = {WIFI_PHY_MODE_11G, WIFI_PHY_RATE_6M,
+  //  false, false};
 
-  // const esp_now_rate_config_t tx_rate = {WIFI_PHY_MODE_11G,
-  // WIFI_PHY_RATE_24M,
-  //                                        false, false};
-
-  ESP_ERROR_CHECK(esp_now_set_peer_rate_config(BROADCAST_ADDR, &tx_rate));
+  // ESP_ERROR_CHECK(esp_now_set_peer_rate_config(BROADCAST_ADDR, &tx_rate));
 }
 
 void setup() {
